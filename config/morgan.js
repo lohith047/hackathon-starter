@@ -57,7 +57,7 @@ logger.token('bytes-sent', (req, res) => {
 
   // If we found a length, format it
   if (length && Number.isNaN(Number(length)) === false) {
-    return `${(parseInt(length, 10) / 1024).toFixed(2)}KB`;
+    return `${(Number.parseInt(length, 10) / 1024).toFixed(2)}KB`;
   }
 
   // For chunked responses
