@@ -438,7 +438,7 @@ if (process.env.NODE_ENV === 'development') {
 app.listen(app.get('port'), () => {
   const { BASE_URL } = process.env;
   const colonIndex = BASE_URL.lastIndexOf(':');
-  const port = parseInt(BASE_URL.slice(colonIndex + 1), 10);
+  const port = Number.parseInt(BASE_URL.slice(colonIndex + 1), 10);
 
   if (!BASE_URL.startsWith('http://localhost')) {
     console.log(
