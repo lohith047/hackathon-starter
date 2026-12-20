@@ -39,7 +39,7 @@ const secureTransfer = process.env.BASE_URL.startsWith('https');
  * based on your application's needs and the expected traffic patterns.
  * Also, consider adding a proxy such as cloudflare for production.
  */
-const RATE_LIMIT_GLOBAL = parseInt(process.env.RATE_LIMIT_GLOBAL, 10) || 200; // Default to 200 per 15 min if env variable not set
+const RATE_LIMIT_GLOBAL = Number.parseInt(process.env.RATE_LIMIT_GLOBAL, 10) || 200; // Default to 200 per 15 min if env variable not set
 const RATE_LIMIT_STRICT = parseInt(process.env.RATE_LIMIT_STRICT, 10) || 5; // Default to 5 per hr if env variable not set
 const RATE_LIMIT_LOGIN = parseInt(process.env.RATE_LIMIT_LOGIN, 10) || 10; // Default to 10 per hr if env variable not set
 
