@@ -307,7 +307,7 @@ exports.getItunes = async (req, res, next) => {
   // If one section fails, log the error and show that section empty.
   const getSectionResults = (url) =>
     getResults(url).catch((error) => {
-      console.error('[iTunes Search API] Section failed:', error.message);
+      console.error('[iTunes Search API] Section failed:', String(error.message).replace(/[\r\n]+/g, ' '));
       return [];
     });
   // Artwork URLs end in a size such as 100x100bb.jpg. Changing it returns a larger image.
