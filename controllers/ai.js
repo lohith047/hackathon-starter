@@ -672,8 +672,8 @@ const callGroqApi = async (apiRequestBody, apiKey) => {
   });
   if (!response.ok) {
     const errData = await response.json().catch(() => ({}));
-    console.error('Groq API Error Response:', errData);
     const errorMessage = errData.error && errData.error.message ? errData.error.message : `API Error: ${response.status}`;
+    console.error('Groq API Error Response:', String(errorMessage).replace(/[\r\n]+/g, ' '));
     throw new Error(errorMessage);
   }
   return response.json();
